@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Database schema · Solcmon / Vyooma</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #eb6c36;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1100px; margin: 0 auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 2.8vw + 0.75rem, 2.4rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+    }
+    .subtitle { color: var(--color-muted); font-size: 0.95rem; margin-bottom: 2.5rem; max-width: 70ch; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid rgba(45,49,66,0.15);
+      border-radius: 8px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .card .tag {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 0.4rem;
+    }
+    .card h2 {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+    }
+    .card p {
+      color: var(--color-muted);
+      font-size: 0.86rem;
+      line-height: 1.5;
+      margin-bottom: 1rem;
+      flex-grow: 1;
+    }
+    .card .links { display: flex; gap: 1rem; font-family: var(--font-mono); font-size: 0.78rem; }
+    .card .links a { color: var(--color-ink); text-decoration: none; border-bottom: 1px solid var(--color-accent); }
+    .card .links a:hover { color: var(--color-accent); }
+    .foot { margin-top: 2.5rem; font-size: 0.8rem; color: var(--color-muted); max-width: 70ch; }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Database schema · Solcmon / Vyooma</p>
+    <h1>Schema diagrams &amp; reference</h1>
+    <p class="subtitle">Five diagrams covering every table in <code>prs_db</code>, plus a full column-by-column reference table. Every diagram shows every column of every table it covers — nothing is truncated. Click a diagram to view it in the browser, or download the PNG to drop straight into Slack, a doc, or a slide.</p>
+
+    <div class="grid">
+      <div class="card">
+        <p class="tag">Diagram 1 of 5</p>
+        <h2>Equipment hierarchy</h2>
+        <p>The physical tree every plant is built from: plant → block → inverter → string → panel, plus combiner boxes and the source drawing. 7 tables, every column.</p>
+        <div class="links">
+          <a href="schema-01-equipment-hierarchy.html">View</a>
+          <a href="schema-01-equipment-hierarchy.png" download>Download PNG</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="tag">Diagram 2 of 5</p>
+        <h2>Construction event log</h2>
+        <p>construction_events — an append-only diary of site work, linked to plants, blocks, panels and contractors. Every column shown.</p>
+        <div class="links">
+          <a href="schema-02-construction-events.html">View</a>
+          <a href="schema-02-construction-events.png" download>Download PNG</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="tag">Diagram 3 of 5</p>
+        <h2>Inspection log &amp; the cross-module bridge</h2>
+        <p>panel_observations, Operations' append-only mirror of the construction log, and how both logs resolve through topology_assets to describe the same physical object.</p>
+        <div class="links">
+          <a href="schema-03-inspection-bridge.html">View</a>
+          <a href="schema-03-inspection-bridge.png" download>Download PNG</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="tag">Diagram 4 of 5</p>
+        <h2>Weather monitoring</h2>
+        <p>The simplest chain in the schema: plant → weather station → sensor. 3 tables, every column.</p>
+        <div class="links">
+          <a href="schema-04-weather-monitoring.html">View</a>
+          <a href="schema-04-weather-monitoring.png" download>Download PNG</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="tag">Diagram 5 of 5</p>
+        <h2>Complete schema map</h2>
+        <p>All 21 tables on one page, grouped by domain, with the relationship families that bridge them. The big picture — open the other diagrams or the reference table for per-column detail.</p>
+        <div class="links">
+          <a href="schema-05-complete-overview.html">View</a>
+          <a href="schema-05-complete-overview.png" download>Download PNG</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="tag">Reference</p>
+        <h2>Full column reference table</h2>
+        <p>Every one of the 21 tables, every column, type and foreign key target — including the five legacy tables that don't appear in any diagram's relationships. The source of truth for an exact type or nullability.</p>
+        <div class="links">
+          <a href="DATABASE_SCHEMA_REFERENCE.md" download>Download .md</a>
+        </div>
+      </div>
+    </div>
+
+    <p class="foot">Generated from <code>app/backend/app/models/*.py</code>. No foreign key in this schema declares <code>ON DELETE CASCADE</code> — every one defaults to MySQL's <code>ON DELETE RESTRICT</code>.</p>
+  </div>
+</body>
+</html>
