@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Complete schema map · all 21 tables, one page</title>
+  <title>Complete schema map · all 23 tables, one page</title>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -73,13 +73,13 @@
 <body>
   <div class="frame">
     <p class="eyebrow">Database schema · Solcmon / Vyooma</p>
-    <h1>Complete schema map · all 21 tables, one page</h1>
-    <p class="subtitle">Every table in prs_db, grouped into the four domains it actually falls into, with the handful of relationship families that bridge them. This is the map, not the detail — open diagrams 1-4 for column-level FKs, or the reference table for every column of every table.</p>
-    <div class="plain"><span class="label">In plain terms</span>A bird's-eye view of the whole database: 21 tables, grouped into what they're actually for. Most of the schema is the equipment tree (top left) and the two append-only event logs (top right), which share one identity table (topology_assets, in orange) so Construction and Operations are always describing the same physical object. The five tables bottom-right are legacy — they predate the current design and don't have a live foreign key to anything else.</div>
+    <h1>Complete schema map · all 23 tables, one page</h1>
+    <p class="subtitle">Every table in prs_db, grouped into the five domains it actually falls into, with the handful of relationship families that bridge them. This is the map, not the detail — open diagrams 1-4 and 6 for column-level FKs, or the reference table for every column of every table.</p>
+    <div class="plain"><span class="label">In plain terms</span>A bird's-eye view of the whole database: 23 tables, grouped into what they're actually for. Most of the schema is the equipment tree (top left) and the two append-only event logs (top right), which share one identity table (topology_assets, in orange) so Construction and Operations are always describing the same physical object. The five tables bottom-right are legacy — they predate the current design and don't have a live foreign key to anything else.</div>
     <div class="svg-wrap">
     <svg viewBox="0 0 1218 566" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="schema-overview-title schema-overview-desc">
-      <title id="schema-overview-title">Complete schema map · all 21 tables, one page</title>
-      <desc id="schema-overview-desc">One-page map of all 21 tables in the schema, grouped by domain, showing the bundled foreign-key families that connect them.</desc>
+      <title id="schema-overview-title">Complete schema map · all 23 tables, one page</title>
+      <desc id="schema-overview-desc">One-page map of all 23 tables in the schema, grouped by domain, showing the bundled foreign-key families that connect them.</desc>
       <defs>
         <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
         <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#eb6c36"/></marker>
@@ -87,7 +87,7 @@
       <rect width="100%" height="100%" fill="#f5f5f5"/>
 <path d="M 751.0,168 L 751.0,262.0 Q 751.0,270.0 743.0,270.0 L 30.0,270.0 Q 22.0,270.0 22.0,262.0 L 22.0,114.0 Q 22.0,106.0 30.0,106.0 L 60,106.0" fill="none" stroke="#4f5d75" stroke-width="1" marker-end="url(#arrow)"/>
 <rect x="333.1" y="254.0" width="106.8" height="12" rx="2" fill="#f5f5f5"/>
-<text x="386.5" y="264.0" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">plant_id × 5 tables</text>
+<text x="386.5" y="264.0" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">plant_id × 7 tables</text>
 <path d="M 751.0,90 L 751.0,84.0 Q 751.0,78.0 757.0,78.0 L 1073.0,78.0 Q 1079.0,78.0 1079.0,84.0 L 1079.0,90" fill="none" stroke="#eb6c36" stroke-width="1" marker-end="url(#arrow)"/>
 <rect x="835.6" y="62.0" width="158.8" height="12" rx="2" fill="#f5f5f5"/>
 <text x="915.0" y="72.0" fill="#eb6c36" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">topology_asset_id (both logs)</text>
@@ -120,7 +120,7 @@
 <rect x="676" y="378" width="150" height="32" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="751" y="398" fill="#2d3142" font-size="11.5" font-weight="500" font-family="'Geist', sans-serif" text-anchor="middle">report_logs</text>
 <rect x="840" y="378" width="150" height="32" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="915" y="398" fill="#2d3142" font-size="11.5" font-weight="500" font-family="'Geist', sans-serif" text-anchor="middle">drones</text>
 <rect x="652" y="308" width="526" height="126" rx="10" fill="none" stroke="rgba(45,49,66,0.28)" stroke-width="1" stroke-dasharray="4,3"/><text x="666" y="298" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.1em">LEGACY / STANDALONE  ·  no live FK to the rest of the schema</text>
-<text x="60" y="470" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">Table-name boxes only — every column, type and FK target is in diagrams 1-4 and the full reference table, not here.</text><text x="60" y="484" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">Legacy/standalone tables declare no SQLAlchemy ForeignKey at all (layout_panels.layout_id, assets.parent_asset_id are plain columns, not real FKs).</text>
+<text x="60" y="470" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">Table-name boxes only — every column, type and FK target is in diagrams 1-4 and 6 and the full reference table, not here.</text><text x="60" y="484" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">Legacy/standalone tables declare no SQLAlchemy ForeignKey at all (layout_panels.layout_id, assets.parent_asset_id are plain columns, not real FKs).</text>
 <line x1="40" y1="490" x2="1040" y2="490" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
 <text x="40" y="506" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND</text>
 <rect x="40" y="513" width="20" height="12" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
@@ -129,7 +129,14 @@
 <text x="158" y="522" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Bundled foreign key (one line per relationship family)</text>
 <line x1="514" y1="519" x2="534" y2="519" stroke="#eb6c36" stroke-width="1"/>
 <text x="542" y="522" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">The cross-module bridge (both logs → topology_assets)</text>
-    </svg>
+    <text x="290" y="300" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.12em">SCADA · diagram 6</text>
+<rect x="290" y="309" width="320" height="80" rx="10" fill="none" stroke="rgba(45,49,66,0.3)" stroke-dasharray="4 3"/>
+<rect x="300" y="333" width="144" height="32" rx="6" fill="#ffffff" stroke="#2d3142"/>
+<text x="372" y="353" fill="#2d3142" font-size="11" font-family="'Geist', sans-serif" text-anchor="middle" font-weight="500">scada_sources</text>
+<rect x="456" y="333" width="144" height="32" rx="6" fill="#ffffff" stroke="#2d3142"/>
+<text x="528" y="353" fill="#2d3142" font-size="11" font-family="'Geist', sans-serif" text-anchor="middle" font-weight="500">scada_readings</text>
+<path d="M 560 309 V 279 Q 560 271 552 271" fill="none" stroke="#4f5d75"/>
+</svg>
     </div>
     <p class="downloads"><a href="index.html">&larr; All diagrams</a><a href="schema-05-complete-overview.png" download>Download PNG</a></p>
   </div>

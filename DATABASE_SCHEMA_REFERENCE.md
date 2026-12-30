@@ -1,6 +1,6 @@
 # Database schema reference — prs_db
 
-Complete, generated-from-source column listing for all 21 tables in the
+Complete, generated-from-source column listing for all 23 tables in the
 Solcmon / Vyooma backend (`app/backend/app/models/*.py`). For the visual
 diagrams (equipment hierarchy, construction log, inspection bridge, weather
 monitoring, and the whole-schema map) see `docs/assets/schema-0*.html` /
@@ -300,6 +300,44 @@ The six civil/MMS construction stages, measured against the topology extraction.
 | activity_codes | varchar(240) | NN |
 | created_at | timestamp | NN |
 | updated_at | timestamp | NN |
+
+---
+
+## SCADA telemetry
+
+Read-only readings imported from a plant's monitoring system (upload, cloud link or API).
+
+### `scada_sources`
+| Column | Type | Constraints |
+|---|---|---|
+| id | integer | PK |
+| plant_id | integer | FK → plants.id, NN |
+| kind | varchar(10) | NN |
+| name | varchar(120) | NN |
+| url | text |  |
+| header_name | varchar(60) |  |
+| secret_encrypted | text |  *(access token, encrypted by the application)* |
+| utc_offset_minutes | integer | NN |
+| interval_minutes | integer |  |
+| last_run_at | timestamp |  |
+| last_ok_at | timestamp |  |
+| last_added | integer |  |
+| last_error | text |  |
+| created_at | timestamp | NN |
+
+### `scada_readings`
+| Column | Type | Constraints |
+|---|---|---|
+| id | integer | PK |
+| plant_id | integer | FK → plants.id, NN |
+| source_id | integer | FK → scada_sources.id, NN |
+| device | varchar(60) | NN |
+| ts | timestamp | NN *(UTC)* |
+| ac_power_kw | float8 |  |
+| irradiance_wm2 | float8 |  |
+| module_temp_c | float8 |  |
+
+Unique together: (plant_id, device, ts).
 
 ---
 

@@ -87,11 +87,11 @@
   <div class="frame">
     <p class="eyebrow">Database schema · Solcmon / Vyooma</p>
     <h1>Schema diagrams &amp; reference</h1>
-    <p class="subtitle">Five diagrams covering every table in <code>prs_db</code>, plus a full column-by-column reference table. Every diagram shows every column of every table it covers — nothing is truncated. Click a diagram to view it in the browser, or download the PNG to drop straight into Slack, a doc, or a slide.</p>
+    <p class="subtitle">Six diagrams covering every table in <code>prs_db</code>, plus a full column-by-column reference table. Every diagram shows every column of every table it covers — nothing is truncated. Click a diagram to view it in the browser, or download the PNG to drop straight into Slack, a doc, or a slide.</p>
 
     <div class="grid">
       <div class="card">
-        <p class="tag">Diagram 1 of 5</p>
+        <p class="tag">Diagram 1 of 6</p>
         <h2>Equipment hierarchy</h2>
         <p>The physical tree every plant is built from: plant → block → inverter → string → panel, plus combiner boxes and the source drawing. 7 tables, every column.</p>
         <div class="links">
@@ -101,7 +101,7 @@
       </div>
 
       <div class="card">
-        <p class="tag">Diagram 2 of 5</p>
+        <p class="tag">Diagram 2 of 6</p>
         <h2>Construction event log</h2>
         <p>construction_events — an append-only diary of site work, linked to plants, blocks, panels and contractors. Every column shown.</p>
         <div class="links">
@@ -111,7 +111,7 @@
       </div>
 
       <div class="card">
-        <p class="tag">Diagram 3 of 5</p>
+        <p class="tag">Diagram 3 of 6</p>
         <h2>Inspection log &amp; the cross-module bridge</h2>
         <p>panel_observations, Operations' append-only mirror of the construction log, and how both logs resolve through topology_assets to describe the same physical object.</p>
         <div class="links">
@@ -121,7 +121,7 @@
       </div>
 
       <div class="card">
-        <p class="tag">Diagram 4 of 5</p>
+        <p class="tag">Diagram 4 of 6</p>
         <h2>Weather monitoring</h2>
         <p>The simplest chain in the schema: plant → weather station → sensor. 3 tables, every column.</p>
         <div class="links">
@@ -131,9 +131,9 @@
       </div>
 
       <div class="card">
-        <p class="tag">Diagram 5 of 5</p>
+        <p class="tag">Diagram 5 of 6</p>
         <h2>Complete schema map</h2>
-        <p>All 21 tables on one page, grouped by domain, with the relationship families that bridge them. The big picture — open the other diagrams or the reference table for per-column detail.</p>
+        <p>All 23 tables on one page, grouped by domain, with the relationship families that bridge them. The big picture — open the other diagrams or the reference table for per-column detail.</p>
         <div class="links">
           <a href="schema-05-complete-overview.html">View</a>
           <a href="schema-05-complete-overview.png" download>Download PNG</a>
@@ -141,9 +141,18 @@
       </div>
 
       <div class="card">
+        <p class="tag">Diagram 6 of 6</p>
+        <h2>SCADA telemetry</h2>
+        <p>Imported plant readings: plant → SCADA source → reading. Every column of both new tables.</p>
+        <div class="links">
+          <a href="schema-06-scada.html">View</a>
+          <a href="schema-06-scada.png" download>Download PNG</a>
+        </div>
+      </div>
+      <div class="card">
         <p class="tag">Reference</p>
         <h2>Full column reference table</h2>
-        <p>Every one of the 21 tables, every column, type and foreign key target — including the five legacy tables that don't appear in any diagram's relationships. The source of truth for an exact type or nullability.</p>
+        <p>Every one of the 23 tables, every column, type and foreign key target — including the five legacy tables that don't appear in any diagram's relationships. The source of truth for an exact type or nullability.</p>
         <div class="links">
           <a href="DATABASE_SCHEMA_REFERENCE.md" download>Download .md</a>
         </div>

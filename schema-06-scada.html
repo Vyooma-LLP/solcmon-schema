@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCADA telemetry · Plant → Source → Reading</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #eb6c36;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1400px; margin: 0 auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 0.5rem;
+    }
+    .subtitle { color: var(--color-muted); font-size: 0.9rem; margin-bottom: 1rem; max-width: 70ch; }
+    .plain {
+      background: #ffffff;
+      border: 1px solid rgba(45,49,66,0.15);
+      border-left: 3px solid var(--color-accent);
+      border-radius: 6px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.5rem;
+      max-width: 70ch;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    .plain .label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+    .downloads { margin-top: 1.25rem; font-size: 0.82rem; color: var(--color-muted); }
+    .downloads a { color: var(--color-ink); font-family: var(--font-mono); margin-right: 1.25rem; }
+    .svg-wrap { overflow-x: auto; }
+    svg { width: 100%; min-width: 920px; display: block; }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Database schema · Solcmon / Vyooma</p>
+    <h1>SCADA telemetry</h1>
+    <p class="subtitle">Where readings come from (a file, a cloud link or an API) and what they said. The product only reads from the plant.</p>
+    <div class="diagram">
+    <svg viewBox="0 0 1000 460" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="plants, scada_sources and scada_readings with their columns">
+<rect x="40" y="40" width="272" height="220" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<line x1="40" y1="68" x2="312" y2="68" stroke="rgba(45,49,66,0.22)"/>
+<text x="52" y="58" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" font-weight="600">plants</text>
+<rect x="41" y="68" width="270" height="24" fill="rgba(45,49,66,0.03)"/>
+<text x="52" y="84" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" >id</text>
+<rect x="182" y="74" width="20" height="12" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+<text x="192" y="83" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">PK</text>
+<text x="300" y="84" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">integer</text>
+<text x="52" y="108" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" >plant_name</text>
+<rect x="182" y="98" width="20" height="12" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+<text x="192" y="107" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">NN</text>
+<text x="300" y="108" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">varchar(100)</text>
+<rect x="41" y="116" width="270" height="24" fill="rgba(45,49,66,0.03)"/>
+<text x="52" y="132" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" >owner</text>
+<text x="300" y="132" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">varchar(100)</text>
+<text x="52" y="156" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" >location</text>
+<text x="300" y="156" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">varchar(255)</text>
+<rect x="41" y="164" width="270" height="24" fill="rgba(45,49,66,0.03)"/>
+<text x="52" y="180" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" >capacity_mw</text>
+<text x="300" y="180" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">float8</text>
+<text x="52" y="204" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" >latitude</text>
+<text x="300" y="204" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">float8</text>
+<rect x="41" y="212" width="270" height="24" fill="rgba(45,49,66,0.03)"/>
+<text x="52" y="228" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" >longitude</text>
+<text x="300" y="228" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">float8</text>
+<text x="52" y="252" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" >created_at</text>
+<text x="300" y="252" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">timestamp</text>
+<rect x="364" y="40" width="272" height="364" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<line x1="364" y1="68" x2="636" y2="68" stroke="rgba(45,49,66,0.22)"/>
+<text x="376" y="58" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" font-weight="600">scada_sources</text>
+<rect x="365" y="68" width="270" height="24" fill="rgba(45,49,66,0.03)"/>
+<text x="376" y="84" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" >id</text>
+<rect x="506" y="74" width="20" height="12" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+<text x="516" y="83" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">PK</text>
+<text x="624" y="84" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">integer</text>
+<text x="376" y="108" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" >plant_id</text>
+<rect x="506" y="98" width="20" height="12" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+<text x="516" y="107" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">FK</text>
+<rect x="530" y="98" width="20" height="12" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+<text x="540" y="107" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">NN</text>
+<text x="624" y="108" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">integer</text>
+<rect x="365" y="116" width="270" height="24" fill="rgba(45,49,66,0.03)"/>
+<text x="376" y="132" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" >kind</text>
+<rect x="506" y="122" width="20" height="12" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+<text x="516" y="131" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">NN</text>
+<text x="624" y="132" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">varchar(10)</text>
+<text x="376" y="156" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" >name</text>
+<rect x="506" y="146" width="20" height="12" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+<text x="516" y="155" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">NN</text>
+<text x="624" y="156" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">varchar(120)</text>
+<rect x="365" y="164" width="270" height="24" fill="rgba(45,49,66,0.03)"/>
+<text x="376" y="180" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" >url</text>
+<text x="624" y="180" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">text</text>
+<text x="376" y="204" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" >header_name</text>
+<text x="624" y="204" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">varchar(60)</text>
+<rect x="365" y="212" width="270" height="24" fill="rgba(45,49,66,0.03)"/>
+<text x="376" y="228" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" >secret_encrypted</text>
+<text x="624" y="228" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">text</text>
+<text x="376" y="252" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" >utc_offset_minutes</text>
+<rect x="506" y="242" width="20" height="12" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+<text x="516" y="251" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">NN</text>
+<text x="624" y="252" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">integer</text>
+<rect x="365" y="260" width="270" height="24" fill="rgba(45,49,66,0.03)"/>
+<text x="376" y="276" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" >interval_minutes</text>
+<text x="624" y="276" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">integer</text>
+<text x="376" y="300" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" >last_run_at</text>
+<text x="624" y="300" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">timestamp</text>
+<rect x="365" y="308" width="270" height="24" fill="rgba(45,49,66,0.03)"/>
+<text x="376" y="324" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" >last_ok_at</text>
+<text x="624" y="324" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">timestamp</text>
+<text x="376" y="348" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" >last_added</text>
+<text x="624" y="348" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">integer</text>
+<rect x="365" y="356" width="270" height="24" fill="rgba(45,49,66,0.03)"/>
+<text x="376" y="372" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" >last_error</text>
+<text x="624" y="372" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">text</text>
+<text x="376" y="396" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" >created_at</text>
+<rect x="506" y="386" width="20" height="12" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+<text x="516" y="395" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">NN</text>
+<text x="624" y="396" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">timestamp</text>
+<rect x="688" y="40" width="272" height="220" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<line x1="688" y1="68" x2="960" y2="68" stroke="rgba(45,49,66,0.22)"/>
+<text x="700" y="58" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" font-weight="600">scada_readings</text>
+<rect x="689" y="68" width="270" height="24" fill="rgba(45,49,66,0.03)"/>
+<text x="700" y="84" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" >id</text>
+<rect x="830" y="74" width="20" height="12" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+<text x="840" y="83" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">PK</text>
+<text x="948" y="84" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">integer</text>
+<text x="700" y="108" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" >plant_id</text>
+<rect x="830" y="98" width="20" height="12" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+<text x="840" y="107" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">FK</text>
+<rect x="854" y="98" width="20" height="12" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+<text x="864" y="107" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">NN</text>
+<text x="948" y="108" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">integer</text>
+<rect x="689" y="116" width="270" height="24" fill="rgba(45,49,66,0.03)"/>
+<text x="700" y="132" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" >source_id</text>
+<rect x="830" y="122" width="20" height="12" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+<text x="840" y="131" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">FK</text>
+<rect x="854" y="122" width="20" height="12" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+<text x="864" y="131" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">NN</text>
+<text x="948" y="132" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">integer</text>
+<text x="700" y="156" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" >device</text>
+<rect x="830" y="146" width="20" height="12" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+<text x="840" y="155" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">NN</text>
+<text x="948" y="156" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">varchar(60)</text>
+<rect x="689" y="164" width="270" height="24" fill="rgba(45,49,66,0.03)"/>
+<text x="700" y="180" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" >ts</text>
+<rect x="830" y="170" width="20" height="12" rx="2" fill="none" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+<text x="840" y="179" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">NN</text>
+<text x="948" y="180" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">timestamp</text>
+<text x="700" y="204" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" >ac_power_kw</text>
+<text x="948" y="204" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">float8</text>
+<rect x="689" y="212" width="270" height="24" fill="rgba(45,49,66,0.03)"/>
+<text x="700" y="228" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" >irradiance_wm2</text>
+<text x="948" y="228" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">float8</text>
+<text x="700" y="252" fill="#2d3142" font-size="12" font-family="'Geist', sans-serif" >module_temp_c</text>
+<text x="948" y="252" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">float8</text>
+<path d="M 364 104 H 312" fill="none" stroke="#4f5d75"/>
+<path d="M 319 100 L 312 104 L 319 108 z" fill="#4f5d75"/>
+<path d="M 688 128 H 636" fill="none" stroke="#4f5d75"/>
+<path d="M 643 124 L 636 128 L 643 132 z" fill="#4f5d75"/>
+<line x1="40" y1="412" x2="960" y2="412" stroke="rgba(45,49,66,0.10)"/>
+<text x="40" y="432" fill="#4f5d75" font-size="9" font-family="'Geist', sans-serif" >Arrows: foreign key (ON DELETE RESTRICT). scada_readings.plant_id also points to plants.id. Unique: plant_id, device, ts.</text>
+    </svg>
+    </div>
+    <p class="downloads"><a href="index.html">&larr; All diagrams</a><a href="schema-06-scada.png" download>Download PNG</a></p>
+  </div>
+</body>
+</html>
